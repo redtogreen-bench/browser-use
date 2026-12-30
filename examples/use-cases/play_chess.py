@@ -1,4 +1,4 @@
-#!/usr/bin/env -S uv run --script
+# uv run --script
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["python-chess", "browser-use", "beautifulsoup4"]
