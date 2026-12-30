@@ -4,7 +4,7 @@ import asyncio
 import json
 import os
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 
 from bubus import BaseEvent
 from playwright.async_api import Cookie, Page
@@ -261,7 +261,7 @@ class StorageStateWatchdog(BaseWatchdog):
 			# Apply cookies if present
 			if 'cookies' in storage and storage['cookies']:
 				await self.browser_session._browser_context.add_cookies(storage['cookies'])
-				self._last_cookie_state = storage['cookies'].copy()
+				self._last_cookie_state = cast(list[Cookie], storage['cookies']).copy()
 				logger.info(f'[StorageStateWatchdog] Added {len(storage["cookies"])} cookies from storage state')
 
 			# Apply origins (localStorage/sessionStorage) if present
